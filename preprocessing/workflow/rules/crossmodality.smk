@@ -7,7 +7,7 @@ rule crossmodality_qc:
     output:
         tsv=f"{RESULTS}/crossmodality/crossmodality_qc.tsv",
     params:
-        script=os.path.join(SCRIPTS, "crossmodality_qc.py"),
+        script="steps/09a_barcode_overlap.py",
         plots=f"{RESULTS}/crossmodality",
     threads: 2
     resources: mem_mb=res("qc", "mem_gb", 64) * 1024, runtime=res("qc", "runtime_min", 360)

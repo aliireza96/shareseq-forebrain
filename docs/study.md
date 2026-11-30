@@ -1,5 +1,7 @@
 # Manuscript analyses
 
+For an introduction to the analysis behind each figure, read [steps 10–15](../study/README.md).
+
 Run from the repository root. Install plotting dependencies with `python -m pip install -r requirements-figures.txt`. The manuscript used Arial; Matplotlib can substitute an installed font. The first-round plate map and study labels are specific to these embryos.
 
 | Figure | Analysis code | Input and interpretation |

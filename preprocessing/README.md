@@ -1,4 +1,6 @@
-# From FASTQs to a matrix and fragments
+# Running the preprocessing workflow
+
+To follow the analysis one script at a time, start with [steps 01–09](steps/README.md). This page covers installation, configuration and cluster execution.
 
 Use one RNA and one ATAC library per working directory. Preserve R1/R2 header comments when transferring or subsampling FASTQs. For litter A the first index consists of 8 i7 bases followed by a 91-base construct, with the observed i5 after the plus sign. The pipeline reads the construct from the FASTQ comment, checks the i5 for the specified library and rescues only unambiguous one-mismatch barcodes. An unfiltered RNA matrix and a coordinate-sorted, indexed fragment file share the three-round cell barcode.
 
@@ -32,7 +34,7 @@ For a pilot, use a separate run directory and paired subsets. The config contain
 To inspect sample assignment before choosing thresholds, run:
 
 ```bash
-Rscript qc/barcode_metrics.R results/rna/RNA/matrix results/atac/ATAC/qc/ATAC_bc_nfrags.tsv config/round1_samples.tsv barcode_metrics.tsv
+bash steps/09b_sample_metrics.sh results/rna/RNA/matrix results/atac/ATAC/fragments/ATAC.fragments.bed.gz config/round1_samples.tsv barcode_metrics.tsv
 ```
 
 This joins barcodes observed in either assay. Zero counts indicate absence in the other assay. Unassigned wells remain visible. Cell calling, ambient correction, doublet detection and annotation are subsequent steps. The study-specific analysis uses emptyDrops, SoupX and scDblFinder; its sample labels, annotation inputs and thresholds belong to the forebrain study.

@@ -15,7 +15,7 @@ rule rna_star:
         final_log=f"{RESULTS}/rna/{{lib}}/qc/{{lib}}.Log.final.out",
     params:
         index=REF["star_index"],
-        prefix=lambda wc: f"{RESULTS}/rna/{wc.lib}/star/{wc.lib}.STAR.",
+        outdir=lambda wc: f"{RESULTS}/rna/{wc.lib}",
     threads: res("rna_align", "cpus", 32)
     resources:
         mem_mb=res("rna_align", "mem_gb", 96) * 1024,
@@ -23,19 +23,7 @@ rule rna_star:
     shell:
         r"""
         module load star samtools 2>/dev/null || true
-        mkdir -p $(dirname {output.bam}) $(dirname {output.final_log})
-        STAR --runThreadN {threads} --genomeDir {params.index} \
-             --readFilesIn {input.r1} --readFilesCommand zcat \
-             --outFileNamePrefix {params.prefix} \
-             --outSAMtype BAM SortedByCoordinate \
-             --outFilterMultimapNmax 20 \
-             --outFilterScoreMinOverLread 0.3 --outFilterMatchNminOverLread 0.3 \
-             --outSAMattributes NH HI AS nM MD \
-             --quantMode GeneCounts --twopassMode Basic --outReadsUnmapped None
-        mv {params.prefix}Aligned.sortedByCoord.out.bam {output.bam}
-        samtools index {output.bam}
-        mv {params.prefix}ReadsPerGene.out.tab {output.rpg}
-        mv {params.prefix}Log.final.out {output.final_log}
+        THREADS={threads} bash steps/02_align_rna.sh {input.r1:q} {params.index:q} {params.outdir:q} {wildcards.lib:q}
         """
 
 rule rna_count:
@@ -50,9 +38,7 @@ rule rna_count:
         ftype=RNA["feature_type"], gattr=RNA["gene_attr"],
         mapq=RNA["primary_min_mapq"], strand=RNA["strandedness"],
         method=RNA["umi_dedup_method"],
-        sdir=lambda wc: f"{RESULTS}/rna/{wc.lib}/star",
-        cdir=lambda wc: f"{RESULTS}/rna/{wc.lib}/counts",
-        udir=lambda wc: f"{RESULTS}/rna/{wc.lib}/umi",
+        outdir=lambda wc: f"{RESULTS}/rna/{wc.lib}",
     threads: res("rna_count", "cpus", 16)
     resources:
         mem_mb=res("rna_count", "mem_gb", 256) * 1024,
@@ -61,33 +47,9 @@ rule rna_count:
         r"""
         module load subread samtools python 2>/dev/null || true
         export PATH="$HOME/.local/bin:$PATH"
-        mkdir -p {params.cdir} {params.udir}
-        FC="{params.cdir}/{wildcards.lib}.featureCounts.txt"
-        featureCounts -T {threads} -a {params.gtf} -t {params.ftype} -g {params.gattr} \
-            -Q {params.mapq} -s {params.strand} -o $FC {input.bam}
-        # XT-tagged BAM. --Rpath pins the ".featureCounts.bam" location next to the
-        # input (subread otherwise writes it to the CWD), so the sort below finds it.
-        featureCounts -T {threads} -a {params.gtf} -t {params.ftype} -g {params.gattr} \
-            -Q {params.mapq} -s {params.strand} -R BAM --Rpath {params.sdir} \
-            -o {params.sdir}/{wildcards.lib}.fc.annot.txt {input.bam}
-        FCBAM="{params.sdir}/$(basename {input.bam}).featureCounts.bam"
-        XT="{params.sdir}/{wildcards.lib}.XT.bam"
-        samtools sort -@ {threads} -o $XT "$FCBAM"
-        samtools index $XT
-        rm -f "$FCBAM"
-        # CB/UB from QNAME (RNA: core_CB_UMI)
-        TAG="{params.udir}/{wildcards.lib}.cbub.bam"
-        samtools view -h $XT | awk -F '\t' 'BEGIN{{OFS="\t"}}
-            /^@/{{print; next}}
-            {{ n=split($1,a,"_"); if(n<3) next; print $0,"CB:Z:"a[n-1],"UB:Z:"a[n] }}' \
-          | samtools view -b -@ {threads} -o $TAG
-        samtools index $TAG
-        umi_tools dedup --extract-umi-method=tag --umi-tag=UB --cell-tag=CB \
-            --gene-tag=XT --per-gene --per-cell --method={params.method} \
-            -I $TAG -S {output.dedup_bam}
-        samtools index {output.dedup_bam}
-        umi_tools count --per-gene --gene-tag=XT --per-cell \
-            -I {output.dedup_bam} -S {output.counts}
+        THREADS={threads} STRAND={params.strand} MIN_MAPQ={params.mapq} FEATURE_TYPE={params.ftype:q} \
+            GENE_ATTR={params.gattr:q} UMI_METHOD={params.method:q} bash steps/03_count_rna.sh \
+            {input.bam:q} {params.gtf:q} {params.outdir:q} {wildcards.lib:q}
         """
 
 rule rna_matrix:
@@ -98,7 +60,7 @@ rule rna_matrix:
         features=f"{RESULTS}/rna/{{lib}}/matrix/features.tsv.gz",
         barcodes=f"{RESULTS}/rna/{{lib}}/matrix/barcodes.tsv.gz",
     params:
-        script=os.path.join(SCRIPTS, "build_matrix.py"),
+        script="steps/04_build_rna_matrix.py",
         outdir=lambda wc: f"{RESULTS}/rna/{wc.lib}/matrix",
     threads: 1
     resources: mem_mb=res("qc", "mem_gb", 64) * 1024, runtime=res("qc", "runtime_min", 360)
@@ -115,7 +77,7 @@ rule rna_qc:
     output:
         qc=f"{RESULTS}/rna/{{lib}}/qc/{{lib}}.rna_qc.tsv",
     params:
-        script=os.path.join(SCRIPTS, "rna_qc.py"),
+        script="steps/08a_rna_qc.py",
         min_genes=config["qc_thresholds"]["rna_min_genes"],
         min_umis=config["qc_thresholds"]["rna_min_umis"],
     threads: 1

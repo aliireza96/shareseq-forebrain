@@ -1,5 +1,7 @@
 # Appendix A analyses
 
+To trace the RNA and ATAC counts in Figure A7 back to the processing commands, use the [numbered scripts](../preprocessing/steps/README.md) alongside the [read-funnel table](tables/Figure_A7_Table_A11_read_funnel.tsv).
+
 Run from the repository root with R, ggplot2, patchwork, data.table, scales, jsonlite and the graphics packages imported by each script. The shared theme sets panel sizes and sample colours.
 
 ```bash

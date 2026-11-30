@@ -15,7 +15,11 @@ stopifnot(ncol(matrix) == length(cells), !anyDuplicated(cells))
 normalise <- function(x) chartr(",", "+", x)
 rna <- data.frame(barcode = normalise(cells), umi = colSums(matrix),
                   genes = colSums(matrix > 0))
-atac <- read.delim(args[2], header = FALSE, col.names = c("barcode", "fragments"))
+atac <- if (file.size(args[2]) == 0) {
+  data.frame(barcode = character(), fragments = integer())
+} else {
+  read.delim(args[2], header = FALSE, col.names = c("barcode", "fragments"))
+}
 atac$barcode <- normalise(atac$barcode)
 wells <- read.delim(args[3], colClasses = "character")
 stopifnot(all(c("round1", "sample") %in% names(wells)),

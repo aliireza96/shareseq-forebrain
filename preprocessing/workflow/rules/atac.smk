@@ -11,7 +11,7 @@ rule atac_align:
         bam=f"{RESULTS}/atac/{{lib}}/aligned/{{lib}}.sorted.bam",
     params:
         index=REF["bowtie2_index"],
-        log=lambda wc: f"{RESULTS}/atac/{wc.lib}/aligned/{wc.lib}.bowtie2.log",
+        outdir=lambda wc: f"{RESULTS}/atac/{wc.lib}",
     threads: res("atac_process", "cpus", 48)
     resources:
         mem_mb=res("atac_process", "mem_gb", 256) * 1024,
@@ -19,11 +19,7 @@ rule atac_align:
     shell:
         r"""
         module load bowtie2 samtools 2>/dev/null || true
-        mkdir -p $(dirname {output.bam})
-        bowtie2 -X 2000 -p {threads} --rg-id {wildcards.lib} -x {params.index} \
-            -1 {input.r1} -2 {input.r2} 2> {params.log} \
-          | samtools sort -@ {threads} -m 2G -o {output.bam}
-        samtools index {output.bam}
+        THREADS={threads} bash steps/05_align_atac.sh {input.r1:q} {input.r2:q} {params.index:q} {params.outdir:q} {wildcards.lib:q}
         """
 
 rule atac_filter:
@@ -39,11 +35,7 @@ rule atac_filter:
     shell:
         r"""
         module load samtools 2>/dev/null || true
-        mkdir -p $(dirname {output.bam})
-        # proper-pair (0x2), exclude unmapped+secondary+supplementary (0x904=2308)
-        samtools view -@ {threads} -b -f 0x2 -F 2308 -q {params.mapq} {input.bam} \
-          | samtools sort -@ {threads} -m 2G -o {output.bam}
-        samtools index {output.bam}
+        THREADS={threads} MIN_MAPQ={params.mapq} bash steps/06_filter_atac.sh {input.bam:q} {output.bam:q}
         """
 
 rule atac_fragments:
@@ -54,27 +46,16 @@ rule atac_fragments:
         gz=f"{RESULTS}/atac/{{lib}}/fragments/{{lib}}.fragments.bed.gz",
         tbi=f"{RESULTS}/atac/{{lib}}/fragments/{{lib}}.fragments.bed.gz.tbi",
     params:
-        frag=os.path.join(SCRIPTS, "frag_from_bedpe.py"),
-        dedup=os.path.join(SCRIPTS, "frag_dedup.py"),
         maxlen=ATAC["max_fragment_length"],
         regex=ATAC["allowed_chr_regex"],
         shift=lambda wc: "--tn5-shift" if ATAC.get("tn5_shift") else "",
-        tmpdir=lambda wc: f"{RESULTS}/atac/{wc.lib}/fragments",
     threads: res("atac_process", "cpus", 48)
     resources: mem_mb=res("atac_process", "mem_gb", 256) * 1024, runtime=res("atac_process", "runtime_min", 720)
     shell:
         r"""
         module load samtools bedtools python 2>/dev/null || true
-        mkdir -p {params.tmpdir}
-        NS="{params.tmpdir}/{wildcards.lib}.namesorted.bam"
-        samtools sort -n -@ {threads} -m 2G -o $NS {input.bam}
-        bedtools bamtobed -bedpe -i $NS \
-          | python {params.frag} --max-len {params.maxlen} --chr-regex '{params.regex}' {params.shift} \
-          | LC_ALL=C sort -k1,1 -k2,2n -k3,3n -k4,4 --parallel={threads} -S 48G -T {params.tmpdir} \
-          | python {params.dedup} \
-          | bgzip -@ {threads} > {output.gz}
-        tabix -p bed {output.gz}
-        rm -f $NS
+        THREADS={threads} SORT_MEMORY=48G MAX_FRAGMENT_LENGTH={params.maxlen} ALLOWED_CHR_REGEX={params.regex:q} \
+            bash steps/07_make_atac_fragments.sh {input.bam:q} {output.gz:q} {params.shift}
         """
 
 rule atac_peaks:
@@ -109,7 +90,7 @@ rule atac_qc:
     output:
         qc=f"{RESULTS}/atac/{{lib}}/qc/{{lib}}.atac_qc.tsv",
     params:
-        script=os.path.join(SCRIPTS, "atac_qc.py"),
+        script="steps/08b_atac_qc.py",
         gtf=REF["gtf"],
         blacklist=REF.get("blacklist_bed", ""),
         plots=lambda wc: f"{RESULTS}/atac/{wc.lib}/qc",

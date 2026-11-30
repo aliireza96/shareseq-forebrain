@@ -14,7 +14,7 @@ rule demux:
         r2=f"{RESULTS}/demux/{{lib}}_R2.fastq.gz",
         accounting=f"{RESULTS}/demux/{{lib}}_demux_accounting.json",
     params:
-        script=os.path.join(SCRIPTS, "shareseq_demux.py"),
+        script="steps/01_demultiplex.py",
         outdir=f"{RESULTS}/demux",
         chunk=res("demux", "chunk_size", 1500000),
         max_inflight=res("demux", "max_inflight", 0),
