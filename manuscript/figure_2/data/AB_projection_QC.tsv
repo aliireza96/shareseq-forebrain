@@ -1,0 +1,4 @@
+lineage	reference	ref_cells	query_cells	anchors	dims	features	query_set
+dorsal	Di Bella dorsal RG->IPC->ExN, E13.5-E14.5	12464	4357	218	10	1200	RG1 + Dorsal IPC + Cortical ExN
+LGE	Mayer LGE	7147	2672	1129	20	1500	RG2 + Ventral IPC + SPN
+MGE	Mayer MGE->interneuron	4776	802	599	20	1500	MGE-CIN (Lhx6+)

@@ -1,0 +1,22 @@
+population	pathway	term	NES	pval	padj
+Cortical ExN	GO:0010977	negative regulation of neuron projection development	-0.759104436351346	0.882810474462017	0.964336658580898
+Cortical ExN	GO:0032922	circadian regulation of gene expression	-2.00570347207477	0.000284981476204	0.0447480131499154
+Cortical ExN	GO:0033047	regulation of mitotic sister chromatid segregation	-1.88328218469132	0.0002996703626011	0.0447480131499154
+Cortical ExN	GO:0051225	spindle assembly	-1.89741305945896	0.0002651816494298	0.0447480131499154
+Cortical ExN	GO:0090287	regulation of cellular response to growth factor stimulus	-0.986116937554158	0.522081218274112	0.835091691979811
+Cortical ExN	GO:0098742	cell-cell adhesion via plasma-membrane adhesion molecules	1.07041943372679	0.29940119760479	0.665400146966622
+MGE-CIN (Lhx6+)	GO:0010977	negative regulation of neuron projection development	-1.18901208865914	0.201223438506117	0.750342156881295
+MGE-CIN (Lhx6+)	GO:0032922	circadian regulation of gene expression	1.12222620815102	0.290679304897314	0.794316331787738
+MGE-CIN (Lhx6+)	GO:0051225	spindle assembly	-0.747500251830398	0.833683473389356	0.967693979658793
+MGE-CIN (Lhx6+)	GO:0090287	regulation of cellular response to growth factor stimulus	-1.13939399083919	0.248136645962733	0.762563641808925
+MGE-CIN (Lhx6+)	GO:0098742	cell-cell adhesion via plasma-membrane adhesion molecules	-2.04927921534112	0.0003215434083601	0.112926045016077
+MGE-pallidal (Lhx8+)	GO:0010977	negative regulation of neuron projection development	-1.79899710226451	0.0012978585334198	0.27709279688514
+MGE-pallidal (Lhx8+)	GO:0032922	circadian regulation of gene expression	-1.38483527821541	0.101127682793743	0.558728952740557
+MGE-pallidal (Lhx8+)	GO:0051225	spindle assembly	-1.53617668298876	0.037468170243725	0.521181915272339
+MGE-pallidal (Lhx8+)	GO:0090287	regulation of cellular response to growth factor stimulus	-1.4809431650218	0.0301752109020117	0.521181915272339
+MGE-pallidal (Lhx8+)	GO:0098742	cell-cell adhesion via plasma-membrane adhesion molecules	-1.44238730667781	0.0367670364500792	0.521181915272339
+SPN	GO:0010977	negative regulation of neuron projection development	0.817162459453808	0.828196721311475	0.983933105499387
+SPN	GO:0032922	circadian regulation of gene expression	-1.06562318751815	0.373063683304647	0.879283874157537
+SPN	GO:0051225	spindle assembly	-0.821923907654455	0.722703639514731	0.983933105499387
+SPN	GO:0090287	regulation of cellular response to growth factor stimulus	-1.73473998032959	0.0032219089810712	0.637705472692926
+SPN	GO:0098742	cell-cell adhesion via plasma-membrane adhesion molecules	0.938091778036416	0.579537491240364	0.966248825554937

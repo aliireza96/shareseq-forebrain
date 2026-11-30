@@ -1,0 +1,29 @@
+{
+  "total_reads": 789219772,
+  "assigned_reads": 470725730,
+  "assigned_per_library": {
+    "ATAC": 470725730
+  },
+  "rejected": {
+    "invalid_r1": 264108802,
+    "invalid_r2": 26830194,
+    "invalid_r3": 27555046
+  },
+  "rejected_total": 318494042,
+  "barcode_status": {
+    "r1_invalid": 264108802,
+    "r1_exact": 518515472,
+    "r2_exact": 484527780,
+    "r3_exact": 457908189,
+    "i5_exact": 470725730,
+    "r2_corrected": 13752996,
+    "r3_corrected": 12817541,
+    "r2_invalid": 26830194,
+    "r3_invalid": 27555046,
+    "r1_corrected": 6595498
+  },
+  "accounting_closes": true,
+  "runtime_seconds": 6009.05,
+  "barcodes_json_sha256": "4ab33049676312d35aadca575060229998a28c9687978e0963b27c5175380bb5",
+  "config_sha256": "a71e60303166db313e24ad5ddc91399f2e2458f9314d7c93bea4f58251377de6"
+}

@@ -1,0 +1,4 @@
+direction	Downstream	Exon / UTR	Intergenic	Intron	Promoter
+Below threshold	0	43	180	142	1422
+Higher in Het	3	15	63	34	362
+Lower in Het	0	37	108	82	840

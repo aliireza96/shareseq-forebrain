@@ -1,0 +1,4 @@
+﻿Sample Name,Qubit (ng/uL),"qPCR (unadjusted Qmean, pM)",Dilution,Size (bp),"qPCR (adjustedQmean,nM)",Qubit (nM),% Active Library
+RNA lib 3M,1.63,0.482,10^5,548,3.98,4.51,0.882148712
+RNA lib 5M,1.22,0.3436,10^5,552,2.81,3.35,0.840186492
+Final ATAC,4.67,0.325,10^5,1305,1.13,5.42,0.207610278

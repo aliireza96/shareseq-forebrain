@@ -1,0 +1,25 @@
+metric	value
+Sequencer, flow cell	NovaSeq X (LH00244), 22CG7JLT1; ATAC lane 1, RNA lane 2
+Read lengths (R1/I1/I2/R2)	51 / 99 / 8 / 31
+RNA raw read pairs	889,989,209
+RNA read pairs with valid barcodes	674,428,028 (75.8%)
+RNA uniquely aligned (STAR, % of valid)	617,853,860 (91.6%)
+RNA reads assigned to a gene	523,930,295 (77.7% of valid)
+RNA duplication (1 - UMIs / gene-assigned reads)	61.1%
+RNA UMIs in matrix	203,741,328
+ATAC raw read pairs	789,219,772
+ATAC read pairs with valid barcodes	470,725,730 (59.6%)
+ATAC overall alignment (bowtie2)	96.94% overall alignment rate
+ATAC fragments after filtering	360,274,035
+ATAC duplication rate	81.3%
+ATAC unique fragments	67,400,751
+ATAC mitochondrial fraction	9.5%
+ATAC TSS enrichment (all barcodes)	2.79
+ATAC blacklist fraction	0.03%
+Barcodes shared RNA and ATAC (Jaccard)	830,305 (0.989)
+Nuclei passing QC	10,650
+Median UMIs per nucleus	3,568
+Median genes per nucleus	2,024
+Median ATAC fragments per nucleus	422
+Fraction of RNA UMIs in nuclei passing QC	24.5%
+Fraction of ATAC fragments in nuclei passing QC	8.9%

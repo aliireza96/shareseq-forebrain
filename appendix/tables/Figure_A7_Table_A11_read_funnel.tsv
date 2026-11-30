@@ -1,0 +1,13 @@
+library	step	label	unit	n	pct_of_raw	pct_of_prev
+RNA	1	Raw read pairs	read pairs	889989209	100	
+RNA	2	Valid barcode (3 rounds + i5)	read pairs	674428028	75.7793489156788	75.7793489156788
+RNA	3	Uniquely aligned (STAR)	reads	617853860	69.4226237522842	91.6115336772451
+RNA	4	Assigned to a gene	reads	523930295	58.8692862454695	84.7984173797992
+RNA	5	Unique UMIs in count matrix	UMIs	203741328	22.8925616108229	38.8871057742519
+RNA	6	UMIs in nuclei passing QC	UMIs	49890067	5.60569347307671	24.4869646672765
+ATAC	1	Raw read pairs	read pairs	789219772	100	
+ATAC	2	Valid barcode (3 rounds + i5)	read pairs	470725730	59.644442106045	59.644442106045
+ATAC	3	Concordantly aligned (bowtie2)	read pairs	402230439	50.9655805987588	85.4490021184948
+ATAC	4	Proper pair, MAPQ ≥ 5	fragments	360274035	45.6493929551476	89.5690629221624
+ATAC	5	Unique fragments (duplicates removed)	fragments	67400751	8.54017516935701	18.7081900032013
+ATAC	6	Fragments in nuclei passing QC	fragments	5999767	0.760214988633103	8.90163226816271

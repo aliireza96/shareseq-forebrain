@@ -1,0 +1,23 @@
+# Portable conda environment (alternative to Alliance environment modules).
+# On Alliance prefer `module load` (loaded inside each rule); this env is for
+# reproducing the pipeline off-cluster.
+name: shareseq
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - snakemake-minimal=9
+  - snakemake-executor-plugin-slurm
+  - star=2.7.11b
+  - subread=2.0.6          # featureCounts
+  - samtools=1.20
+  - bowtie2=2.5.4
+  - bedtools=2.31
+  - htslib=1.20            # bgzip, tabix
+  - umi_tools=1.1.6
+  - macs2=2.2.9
+  - pigz
+  - pyyaml
+  - numpy
+  - matplotlib-base

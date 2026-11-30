@@ -1,0 +1,10 @@
+direction	reference	total	overlap	percent
+Below threshold	WT_forebrain_CTCF	1787	1394	78.0078343592613
+Higher in Het	WT_forebrain_CTCF	477	355	74.4234800838575
+Lower in Het	WT_forebrain_CTCF	1067	873	81.8181818181818
+Below threshold	WT_whole_brain_CTCF	1787	895	50.0839395635143
+Higher in Het	WT_whole_brain_CTCF	477	232	48.6373165618449
+Lower in Het	WT_whole_brain_CTCF	1067	537	50.328022492971
+Below threshold	WT_forebrain_ATAC	1787	1728	96.6983771684387
+Higher in Het	WT_forebrain_ATAC	477	458	96.0167714884696
+Lower in Het	WT_forebrain_ATAC	1067	1028	96.3448922211809

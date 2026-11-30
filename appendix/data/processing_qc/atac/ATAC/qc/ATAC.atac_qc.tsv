@@ -1,0 +1,12 @@
+metric	value
+unique_fragments	67400751
+total_fragment_instances	360274035
+duplicate_rate	0.8129
+n_barcodes	834883
+mito_fraction_unique	0.0949
+mito_fraction_instances	0.0973
+nucleosome_subMono_frac	0.4164
+nucleosome_mono_frac	0.2816
+nucleosome_ratio_mono_over_subMono	0.6762
+blacklist_fraction	0.0003
+tss_enrichment	2.7944

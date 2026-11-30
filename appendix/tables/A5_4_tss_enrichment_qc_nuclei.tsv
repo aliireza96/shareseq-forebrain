@@ -1,0 +1,3 @@
+fragment_set	unique_fragments	tss_enrichment	annotation
+all barcodes pooled	67400751	4.707	Ensembl mm10 genes (local GTF)
+10,650 nuclei passing QC	5999767	4.553	Ensembl mm10 genes (local GTF)

@@ -1,0 +1,17 @@
+pathway	term	direction	source_population	NES	padj
+GO:0072089	stem cell proliferation	higher_in_Het	RG1	2.0617242563844	0.0276125743415463
+GO:0009952	anterior/posterior pattern specification	higher_in_Het	RG1	1.72489083418802	0.0465911283875059
+GO:0061351	neural precursor cell proliferation	higher_in_Het	RG1	1.6985930247893	0.0342243823410288
+GO:0071479	cellular response to ionizing radiation	higher_in_Het	RG2	2.3318595727592	0.031328320802005
+GO:0045333	cellular respiration	higher_in_Het	RG2	1.85579688510402	0.0429070551457818
+GO:0032479	regulation of type I interferon production	higher_in_Het	Ventral IPC	1.95534475388787	0.0435650566950332
+GO:0051054	positive regulation of DNA metabolic process	higher_in_Het	Ventral IPC	1.87704793529357	0.0272576414538836
+GO:0019226	transmission of nerve impulse	lower_in_Het	RG1	-2.2411596635591	0.0176414096425788
+GO:0060292	long-term synaptic depression	lower_in_Het	RG1	-2.24324566743386	0.0176414096425788
+GO:0060078	regulation of postsynaptic membrane potential	lower_in_Het	RG1	-2.3166580161047	0.0176414096425788
+GO:0007416	synapse assembly	lower_in_Het	RG2	-2.20331420638198	0.0251857448684045
+GO:0098742	cell-cell adhesion via plasma-membrane adhesion molecules	lower_in_Het	RG2	-2.30918210349465	0.0251857448684045
+GO:1901890	positive regulation of cell junction assembly	lower_in_Het	Ventral IPC	-2.17245249152335	0.0175414421738711
+GO:0033047	regulation of mitotic sister chromatid segregation	lower_in_Het	Cortical ExN	-1.88328218469132	0.0447480131499154
+GO:0051225	spindle assembly	lower_in_Het	Cortical ExN	-1.89741305945896	0.0447480131499154
+GO:0032922	circadian regulation of gene expression	lower_in_Het	Cortical ExN	-2.00570347207477	0.0447480131499154

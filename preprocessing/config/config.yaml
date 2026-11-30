@@ -1,0 +1,83 @@
+project:
+  name: share_seq_run2_2026
+  root: .
+  account: YOUR_SLURM_ACCOUNT
+
+barcodes_json: config/barcodes.json
+
+libraries:
+  - name: ATAC
+    type: ATAC
+    primer: Ad1.5
+    sequence: CTCCTTAC
+    r1_fastq: reads/ATAC_R1.fastq.gz
+    r2_fastq: reads/ATAC_R2.fastq.gz
+    i1_fastq: reads/ATAC_I1.fastq.gz
+    i2_fastq: reads/ATAC_I2.fastq.gz
+  - name: RNA
+    type: RNA
+    primer: Ad1.6
+    sequence: TATGCAGT
+    r1_fastq: reads/RNA_R1.fastq.gz
+    r2_fastq: reads/RNA_R2.fastq.gz
+    i1_fastq: reads/RNA_I1.fastq.gz
+    i2_fastq: reads/RNA_I2.fastq.gz
+
+read_layout:
+  construct_source: comment_i1
+  i7_prefix_len: 8
+  core_id_colon_fields: 7
+  r1_slice: [7, 15]
+  r2_slice: [45, 53]
+  r3_slice: [83, 91]
+  i5_plus_index: 1
+  i5_revcomp: false
+  umi_read: R2
+  umi_slice: [0, 10]
+
+mismatch:
+  max_mismatch: 1
+
+rna:
+  require_umi: true
+  min_umi_len: 10
+
+reference:
+  build: mm10
+
+  genome_fasta: reference/GRCm38.p4.genome.fa
+  sjdb_overhang: 49
+  star_index: reference/star_mm10_vM25
+  bowtie2_index: reference/mm10
+  gtf: reference/gencode.vM25.annotation.gtf
+  chrom_sizes: reference/mm10.chrom.sizes
+  blacklist_bed: reference/mm10_blacklist.JDB.bed
+
+rna_counting:
+  feature_type: gene
+  gene_attr: gene_id
+  primary_min_mapq: 10
+  strandedness: 1
+  umi_dedup_method: directional
+  sensitivity:
+    multimapper_inclusive: true
+    strandedness_scan: [0, 1, 2]
+
+atac_filtering:
+  min_mapq: 5
+  max_fragment_length: 5000
+  tn5_shift: false
+  allowed_chr_regex: '^chr([1-9]|1[0-9]|[XYM])$'
+  keep_chrM_for_qc: true
+  call_peaks: false
+
+qc_thresholds:
+  rna_min_genes: 200
+  rna_min_umis: 300
+
+resources:
+  demux:        {cpus: 48,  mem_gb: 384, runtime_min: 720,  chunk_size: 1000000, max_inflight: 64, compresslevel: 1}
+  rna_align:    {cpus: 32,  mem_gb: 96,  runtime_min: 480}
+  rna_count:    {cpus: 16,  mem_gb: 256, runtime_min: 1440}
+  atac_process: {cpus: 48,  mem_gb: 256, runtime_min: 720}
+  qc:           {cpus: 8,   mem_gb: 64,  runtime_min: 360}

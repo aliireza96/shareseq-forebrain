@@ -1,0 +1,7 @@
+label	effect	source	het	control	BH_FDR	lo	hi
+A female	-0.111320145757131	01_ctcf_per_litter_arms.csv	1145.0	1602.0	NA	-0.182430296049133	-0.0402099954651292
+A male	-0.0085589512348928	01_ctcf_per_litter_arms.csv	1430.0	212.0	NA	-0.138676270148102	0.121558367678317
+B female	-0.241321664247208	01_ctcf_per_litter_arms.csv	258.0	434.0	NA	-0.376116564158045	-0.106526764336371
+B male	-0.152414988582826	01_ctcf_per_litter_arms.csv	427.0	292.0	NA	-0.289450083699352	-0.0153798934663004
+Combined	-0.141297866986331	01_multilitter_meta_annotated.csv	NA	NA	0.0009687366521977	NA	NA
+Jointly matched	-0.10883434700880787	4B_joint_matching_strata.tsv	1540.0	1540.0	NA	NA	NA

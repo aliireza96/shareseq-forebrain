@@ -1,0 +1,54 @@
+# =========================================================================== #
+# SHARE-seq Run2 preprocessing pipeline (Snakemake)                           #
+# One pooled RNA library (Ad1.6) + one pooled ATAC library (Ad1.5).           #
+# Demux -> {RNA branch, ATAC branch} run concurrently -> cross-modality QC.   #
+# All thresholds live in config; nothing index-specific is hard-coded.        #
+# =========================================================================== #
+import os
+
+configfile: "config/config.yaml"
+
+SCRIPTS = os.path.join("workflow", "scripts")
+RESULTS = "results"
+
+LIBS = config["libraries"]
+RNA_LIBS = [l["name"] for l in LIBS if l["type"] == "RNA"]
+ATAC_LIBS = [l["name"] for l in LIBS if l["type"] == "ATAC"]
+ALL_LIBS = [l["name"] for l in LIBS]
+LIB_BY_NAME = {l["name"]: l for l in LIBS}
+
+# Facility pre-split delivery: each library has its own R1/R2 (+I1/I2).
+def lib_r1(wc): return LIB_BY_NAME[wc.lib]["r1_fastq"]
+def lib_r2(wc): return LIB_BY_NAME[wc.lib]["r2_fastq"]
+def lib_i1(wc): return LIB_BY_NAME[wc.lib].get("i1_fastq")
+def lib_i2(wc): return LIB_BY_NAME[wc.lib].get("i2_fastq")
+
+wildcard_constraints:
+    lib="|".join(ALL_LIBS) if ALL_LIBS else "NONE",
+    read="R1|R2",
+
+def res(stage, key, default):
+    return config.get("resources", {}).get(stage, {}).get(key, default)
+
+# --------------------------------------------------------------------------- #
+rule all:
+    input:
+        expand(f"{RESULTS}/validation/{{lib}}_validation.json", lib=ALL_LIBS),
+        expand(f"{RESULTS}/demux/{{lib}}_demux_accounting.json", lib=ALL_LIBS),
+        expand(f"{RESULTS}/rna/{{lib}}/matrix/matrix.mtx.gz", lib=RNA_LIBS),
+        expand(f"{RESULTS}/rna/{{lib}}/qc/{{lib}}.rna_qc.tsv", lib=RNA_LIBS),
+        expand(f"{RESULTS}/rna/{{lib}}/sensitivity/{{lib}}.sensitivity.tsv", lib=RNA_LIBS),
+        expand(f"{RESULTS}/atac/{{lib}}/fragments/{{lib}}.fragments.bed.gz.tbi", lib=ATAC_LIBS),
+        expand(f"{RESULTS}/atac/{{lib}}/qc/{{lib}}.atac_qc.tsv", lib=ATAC_LIBS),
+        f"{RESULTS}/crossmodality/crossmodality_qc.tsv",
+        f"{RESULTS}/provenance/provenance.json",
+        f"{RESULTS}/qc_report/qc_report.md",
+
+include: "rules/validate.smk"
+include: "rules/demux.smk"
+include: "rules/rna.smk"
+include: "rules/atac.smk"
+include: "rules/crossmodality.smk"
+include: "rules/provenance.smk"
+include: "rules/report.smk"
+include: "rules/prep.smk"   # build_star_index (one-time, explicit target)

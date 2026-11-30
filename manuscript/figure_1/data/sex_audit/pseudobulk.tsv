@@ -1,0 +1,17 @@
+litter	sex	genotype	cohort	n	total_UMI	Xist_UMI	Xist_positive	Xist_one_or_two	Y_RNA_positive	Xist_and_Y_RNA_positive	Y_RNA_UMI	Uty_positive	Uty_UMI
+A	Female	Control	all_called	7066	22011433	30684	4826	1429	1216	1151	1611	786	929
+A	Female	Control	all_recorded_barcodes	209203	68195590	88897	51182	45822	5250	2434	5786	3152	3362
+A	Female	Het	all_called	4103	14164828	22310	3023	693	589	553	712	362	412
+A	Female	Het	all_recorded_barcodes	208798	47034107	66078	39383	36000	3158	1213	3350	1852	1941
+A	Male	Control	all_called	1457	2921060	1280	569	403	363	253	725	242	396
+A	Male	Control	all_recorded_barcodes	208074	22339798	16834	14669	14342	3575	656	4057	2085	2299
+A	Male	Het	all_called	6807	22218760	6779	3214	2402	2896	1960	6410	2038	3711
+A	Male	Het	all_recorded_barcodes	209311	66171833	26631	21203	20209	12996	3283	17127	7932	9881
+B	Female	Control	all_called	998	1863891	2852	640	315	38	32	42	15	16
+B	Female	Control	all_recorded_barcodes	142338	2723847	3749	1456	1119	109	33	117	53	54
+B	Female	Het	all_called	760	1644101	2591	489	208	36	34	40	21	22
+B	Female	Het	all_recorded_barcodes	136789	2427399	3421	1251	961	131	37	142	70	74
+B	Male	Control	all_called	722	1690735	106	91	89	306	49	794	202	407
+B	Male	Control	all_recorded_barcodes	143107	2565953	474	417	406	575	50	1068	343	551
+B	Male	Het	all_called	980	2150990	169	131	123	424	69	1004	277	514
+B	Male	Het	all_recorded_barcodes	148504	3112413	444	384	371	735	72	1335	421	664

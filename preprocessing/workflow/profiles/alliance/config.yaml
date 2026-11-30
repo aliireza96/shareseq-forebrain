@@ -1,0 +1,14 @@
+executor: slurm
+jobs: 50
+default-resources:
+  slurm_account: YOUR_SLURM_ACCOUNT
+  mem_mb: 16000
+  runtime: 120
+  cpus_per_task: 1
+restart-times: 1
+max-jobs-per-second: 1
+latency-wait: 60
+rerun-incomplete: true
+keep-going: true
+printshellcmds: true
+use-conda: false        # Alliance uses environment modules (loaded in each rule)

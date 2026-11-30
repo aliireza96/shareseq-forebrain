@@ -1,0 +1,5 @@
+library	read	file	reads	length	pct_GC	pct_reads_meanQ_ge30	mean_of_cycle_means
+ATAC	R1	ATAC_R1	470725730	51	48	97.7	38.9
+ATAC	R2	ATAC_R2	470725730	31	51	93.6	38.1
+RNA	R1	RNA_R1	674428028	51	46	98.3	39
+RNA	R2	RNA_R2	674428028	31	29	96.1	38.3

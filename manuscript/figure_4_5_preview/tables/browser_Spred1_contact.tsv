@@ -1,0 +1,2 @@
+chr1	start1	end1	chr2	start2	end2	count	expected	fdr	ClusterLabel	ClusterSize	ClusterType	ClusterNegLog10P	ClusterSummit
+chr2	116970000	116980000	chr2	117120000	117130000	44	18.1260767249598	3.4357414345067e-06	chr2_220	8	SharpPeak	52.0963396850814	0

@@ -1,0 +1,21 @@
+gene	term	population	block
+Gli3	stem cell proliferation	RG1	Progenitors
+Fgf13	neural precursor cell proliferation	RG1	Progenitors
+Nfia	neural precursor cell proliferation	RG1	Progenitors
+Hdac4	cellular respiration	RG2	Progenitors
+Celsr1	anterior/posterior pattern specification	RG1	Progenitors
+Smad2	anterior/posterior pattern specification	RG1	Progenitors
+Ythdf2	stem cell proliferation	RG1	Progenitors
+Nrxn1	cell-cell adhesion via plasma-membrane adhesion molecules	RG2	Progenitors
+Nrg1	cell-cell adhesion via plasma-membrane adhesion molecules	RG2	Progenitors
+Grin2b	regulation of postsynaptic membrane potential	RG1	Progenitors
+Celf4	regulation of postsynaptic membrane potential	RG1	Progenitors
+Plxna4	synapse assembly	RG2	Progenitors
+Nlgn1	positive regulation of cell junction assembly	Ventral IPC	Progenitors
+Cntnap2	positive regulation of cell junction assembly	Ventral IPC	Progenitors
+Opcml	synapse assembly	RG2	Progenitors
+Hnrnpu	circadian regulation of gene expression	Cortical ExN	Neurons
+Cltc	spindle assembly	Cortical ExN	Neurons
+Rad21	regulation of mitotic sister chromatid segregation	Cortical ExN	Neurons
+Dab1	cell-cell adhesion via plasma-membrane adhesion molecules	MGE-CIN (Lhx6+)	Neurons
+Epha4	negative regulation of neuron projection development	MGE-pallidal (Lhx8+)	Neurons

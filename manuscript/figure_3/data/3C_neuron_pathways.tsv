@@ -1,0 +1,7 @@
+population	pathway	term	NES	pval	padj	evidence	eligible_genes
+Cortical ExN	GO:0032922	circadian regulation of gene expression	-2.00570347207477	0.000284981476204	0.0447480131499154	FDR < 0.05	Gfpt1/Maged1/Hnrnpu
+Cortical ExN	GO:0051225	spindle assembly	-1.89741305945896	0.0002651816494298	0.0447480131499154	FDR < 0.05	Gpsm2/Cltc/Hnrnpu/Dicer1/Tubb5
+Cortical ExN	GO:0033047	regulation of mitotic sister chromatid segregation	-1.88328218469132	0.0002996703626011	0.0447480131499154	FDR < 0.05	Rad21/Hnrnpu/Zwint
+SPN	GO:0090287	regulation of cellular response to growth factor stimulus	-1.73473998032959	0.0032219089810712	0.637705472692926	Nominal only	
+MGE-CIN (Lhx6+)	GO:0098742	cell-cell adhesion via plasma-membrane adhesion molecules	-2.04927921534112	0.0003215434083601	0.112926045016077	Nominal only	Dab1/Cd24a
+MGE-pallidal (Lhx8+)	GO:0010977	negative regulation of neuron projection development	-1.79899710226451	0.0012978585334198	0.27709279688514	Nominal only	Epha4/Epha3

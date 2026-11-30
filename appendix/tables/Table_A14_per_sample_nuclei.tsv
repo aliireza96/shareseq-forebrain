@@ -1,0 +1,5 @@
+sample	cells	median_UMIs	median_genes	median_ATAC_fragments	cells_ATAC_ge_500
+Male_Control	535	3499	2029	375	177
+Male_Het	3825	3307	1890	645	2610
+Female_Control	3814	3814.5	2153.5	262.5	580
+Female_Het	2476	3704	2048	416.5	939

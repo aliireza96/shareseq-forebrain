@@ -1,0 +1,10 @@
+category	n	library	pct
+Unique	617853860	RNA (STAR)	91.6115336772451
+Multi-mapped	42894231	RNA (STAR)	6.36009021262088
+Too many loci	2750871	RNA (STAR)	0.407882069812199
+Unmapped: too short	1016517	RNA (STAR)	0.150722828500241
+Unmapped: other	9912549	RNA (STAR)	1.46977121182158
+Unique	326713197	ATAC (bowtie2, pairs)	69.4062754971988
+Multi-mapped	75517242	ATAC (bowtie2, pairs)	16.042726621296
+Discordant pair	24240272	ATAC (bowtie2, pairs)	5.14955322285017
+No paired alignment	44255019	ATAC (bowtie2, pairs)	9.40144465865505
