@@ -1,11 +1,11 @@
-# Figure A2: timeline of SHARE-seq development (thesis Appendix A).
+# Figure A2: timeline of SHARE-seq development.
 # Dates and changes from SHARESEQ_WETLAB_RECORD_AND_V3_AUDIT_2026-10-21.md (sections 1, 3 to 7).
 # Run from the project root:
-#   Rscript appendix/scripts/figures/02_figure_A2_timeline.R
+#   Rscript library_qc/scripts/figures/02_figure_A2_timeline.R
 
 suppressPackageStartupMessages({ library(ggplot2) })
-source("appendix/scripts/figures/00_figure_theme.R")
-OUT <- "appendix/figures"
+source("library_qc/scripts/figures/00_figure_theme.R")
+OUT <- "library_qc/figures"
 dir.create(OUT, FALSE, TRUE)
 
 stages <- data.frame(
@@ -32,5 +32,5 @@ p <- ggplot(stages) +
   scale_y_continuous(limits = c(0.5, 4.5)) +
   labs(x = NULL, y = NULL) +
   theme(axis.line.y = element_blank(), axis.ticks.y = element_blank(), axis.text.y = element_blank())
-save_appendix_fig(p, file.path(OUT, "Figure_A2"), 62)
+save_qc_figure(p, file.path(OUT, "Figure_A2"), 62)
 save_panel(p, "A2", 183, 62)

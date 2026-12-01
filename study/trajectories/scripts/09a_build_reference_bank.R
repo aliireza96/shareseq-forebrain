@@ -3,7 +3,7 @@
 # ============================================================
 # 09a_build_reference_bank.R
 #
-# Build the shared Chapter 1 reference-bank assets.
+# Build the developmental reference bank.
 #
 # This script:
 #   1. loads the authoritative Mayer/Di Bella reference objects
@@ -11,8 +11,7 @@
 #   3. records a manifest table and compact config object
 #
 # It does NOT yet run label transfer or pseudotime. The goal is
-# to establish a stable and reusable reference layer for future
-# Chapter 1 scripts.
+# to establish a stable and reusable reference layer for label transfer and pseudotime analysis.
 # ============================================================
 
 suppressPackageStartupMessages({

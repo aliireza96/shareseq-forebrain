@@ -18,5 +18,5 @@ manuscript/**/Figure_*.pdf
 manuscript/**/Figure_*.png
 manuscript/**/Figure_*.svg
 manuscript/**/*.xlsx
-appendix/figures/
-appendix/panels/
+library_qc/figures/
+library_qc/panels/

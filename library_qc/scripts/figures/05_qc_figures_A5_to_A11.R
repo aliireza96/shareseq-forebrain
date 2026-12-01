@@ -1,24 +1,24 @@
-# Run 2 SHARE-seq sequencing and preprocessing QC figures (thesis Appendix A).
+# Run 2 SHARE-seq sequencing and preprocessing QC figures.
 # Inputs: preprocessing outputs in preprocessing/results
 #         and the nuclei passing QC (emptyDrops FDR <= 0.10, singlet, >= 1,000 raw UMIs; 10,650 nuclei),
 #         exported from 03_downstream_analysis/results/objects/02b_atlas_multires.rds to data/qc_pass_nuclei_02b_metadata.tsv.
 # Outputs: figures/*.png|pdf, tables/*.tsv
-# Run from the project root:  Rscript appendix/scripts/figures/05_qc_figures_A5_to_A11.R
+# Run from the project root:  Rscript library_qc/scripts/figures/05_qc_figures_A5_to_A11.R
 
 suppressPackageStartupMessages({
   library(ggplot2); library(patchwork); library(data.table); library(scales); library(jsonlite)
 })
 
-PRE <- "appendix/data/processing_qc"
-OUT <- "appendix"
+PRE <- "library_qc/data/processing_qc"
+OUT <- "library_qc"
 FIG <- file.path(OUT, "figures"); TAB <- file.path(OUT, "tables")
 dir.create(FIG, FALSE, TRUE); dir.create(TAB, FALSE, TRUE)
 
-# Thesis figure standard: 183 mm, Arial, no panel titles, black/grey data, blue/pink for sex only
-source("appendix/scripts/figures/00_figure_theme.R")
+# Figure layout: 183 mm, Arial, no panel titles, black/grey data, blue/pink for sex only
+source("library_qc/scripts/figures/00_figure_theme.R")
 SAMPLE_EXPR <- c(Male_Control = expression("Male control"), Male_Het = expression("Male" ~ italic(Ctcf) ~ "het"),
                  Female_Control = expression("Female control"), Female_Het = expression("Female" ~ italic(Ctcf) ~ "het"))
-save_fig <- function(p, name, h_mm, w_mm = PAGE_W_MM) save_appendix_fig(p, file.path(FIG, name), h_mm, w_mm)
+save_fig <- function(p, name, h_mm, w_mm = PAGE_W_MM) save_qc_figure(p, file.path(FIG, name), h_mm, w_mm)
 
 # ---- sample assignment by Round-1 barcode (SAMPLE_QC_AND_VALIDATION.md section 1) ----
 r1_to_sample <- function(bc) {

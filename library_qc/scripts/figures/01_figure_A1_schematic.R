@@ -1,14 +1,14 @@
-# Figure A1: SHARE-seq workflow (A) and library molecule structure (B), thesis Appendix A.
+# Figure A1: SHARE-seq workflow (A) and library molecule structure (B).
 # Workflow steps follow sections A.3.2 to A.3.4. Molecule structure follows the oligonucleotide sheet
 # (protocol_run/SHARE-seq_oligo_sequences_all.xlsx) and the verified Run 2 read structure
 # (share_seq_run2_pipeline/01_preprocessing_pipeline/DELIVERY_INVESTIGATION.md, section 3):
 #   Read 1 51 cycles (insert), Index 1 99 cycles (15 nt fixed + BC1 + 30 nt linker + BC2 + 30 nt linker + BC3),
 #   Index 2 8 cycles (i5 library index on the Ad1 primer), Read 2 31 cycles (ATAC insert; RNA UMI in the first 10).
 # Run from the project root:
-#   Rscript appendix/scripts/figures/01_figure_A1_schematic.R
+#   Rscript library_qc/scripts/figures/01_figure_A1_schematic.R
 
-source("appendix/scripts/figures/00_figure_theme.R")
-OUT <- "appendix/figures"
+source("library_qc/scripts/figures/00_figure_theme.R")
+OUT <- "library_qc/figures"
 arr <- arrow(length = unit(1.2, "mm"), type = "closed")
 canvas <- function(w, h) list(coord_fixed(xlim = c(0, w), ylim = c(0, h), expand = FALSE, clip = "off"), theme_void(),
                               theme(plot.tag = element_text(size = 9, face = "bold", family = "Arial"),
@@ -95,5 +95,5 @@ for (spec in list(list(s = atac, y = yA, name = "ATAC", r1 = "Read 1 (51 nt): ge
 }
 pB <- pB + coord_fixed(xlim = c(0, W), ylim = c(-4, 46), expand = FALSE, clip = "off")
 
-save_appendix_fig(pA / pB + plot_layout(heights = c(52, 50)) + tags_upper(), file.path(OUT, "Figure_A1"), 118)
+save_qc_figure(pA / pB + plot_layout(heights = c(52, 50)) + tags_upper(), file.path(OUT, "Figure_A1"), 118)
 save_panel(pA, "A1A", 183, 62); save_panel(pB, "A1B", 183, 60)

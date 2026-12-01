@@ -15,12 +15,12 @@ python steps/01_demultiplex.py -1 reads/ATAC_R1.fastq.gz -2 reads/ATAC_R2.fastq.
     -c config/config.yaml --library ATAC -o results/demux
 ```
 
-Open the per-library `*_demux_accounting.json` before aligning. The assigned and rejected pairs should sum to the input. The [counts by barcode round](../../appendix/tables/Figure_A5_Table_A13_barcode_status_by_round.tsv) show where reads were recovered or rejected in this study.
+Open the per-library `*_demux_accounting.json` before aligning. The assigned and rejected pairs should sum to the input. The [counts by barcode round](../../library_qc/tables/Figure_A5_Table_A13_barcode_status_by_round.tsv) show where reads were recovered or rejected in this study.
 
 ### 02–04 · Turn RNA reads into a gene-by-cell matrix
 
 1. [02_align_rna.sh](02_align_rna.sh) aligns read 1, the cDNA mate, with STAR. Inspect `RNA.Log.final.out` for the uniquely mapped fraction.
-2. [03_count_rna.sh](03_count_rna.sh) uses featureCounts to assign aligned reads to genes and UMI-tools to collapse duplicate observations of the same molecule within a gene and cell. The output has three columns: gene, cell barcode and molecule count. The [gene-assignment summary](../../appendix/tables/Figure_A6B_gene_assignment.tsv) shows how many reads could be assigned before UMI counting.
+2. [03_count_rna.sh](03_count_rna.sh) uses featureCounts to assign aligned reads to genes and UMI-tools to collapse duplicate observations of the same molecule within a gene and cell. The output has three columns: gene, cell barcode and molecule count. The [gene-assignment summary](../../library_qc/tables/Figure_A6B_gene_assignment.tsv) shows how many reads could be assigned before UMI counting.
 3. [04_build_rna_matrix.py](04_build_rna_matrix.py) reshapes those counts into a sparse matrix with genes in rows and barcodes in columns. Keeping this matrix unfiltered preserves the low-count barcodes used to estimate background RNA.
 
 ```bash
@@ -42,7 +42,7 @@ bash steps/06_filter_atac.sh "$atac/aligned/ATAC.sorted.bam" "$atac/bam/ATAC.per
 bash steps/07_make_atac_fragments.sh "$atac/bam/ATAC.permissive.bam" "$fragments"
 ```
 
-In the indexed fragment file, columns 1–3 give the genomic interval, column 4 the cell barcode, and column 5 the number of read pairs supporting that record. Counting rows gives unique fragments. Summing column 5 includes duplicate read support. This distinction accounts for the drop from 360 million filtered pairs to 67 million unique fragments in the [appendix read funnel](../../appendix/tables/Figure_A7_Table_A11_read_funnel.tsv).
+In the indexed fragment file, columns 1–3 give the genomic interval, column 4 the cell barcode, and column 5 the number of read pairs supporting that record. Counting rows gives unique fragments. Summing column 5 includes duplicate read support. This distinction accounts for the drop from 360 million filtered pairs to 67 million unique fragments in the [read-funnel table](../../library_qc/tables/Figure_A7_Table_A11_read_funnel.tsv).
 
 ### 08 · Check each assay
 
@@ -65,6 +65,6 @@ python steps/09a_barcode_overlap.py --rna-counts "$rna/counts/RNA.counts.tsv" --
 bash steps/09b_sample_metrics.sh "$rna/matrix" "$fragments" config/round1_samples.tsv results/crossmodality/sample_metrics.tsv
 ```
 
-The [sample-level appendix table](../../appendix/tables/Table_A14_per_sample_nuclei.tsv) reports the later cell yields. Continue to [step 10, cell calling and annotation](../../study/README.md), to see how the unfiltered barcodes became the manuscript atlas.
+The [sample-level QC table](../../library_qc/tables/Table_A14_per_sample_nuclei.tsv) reports the later cell yields. Continue to [step 10, cell calling and annotation](../../study/README.md), to see how the unfiltered barcodes became the manuscript atlas.
 
 The shell scripts take explicit input and output paths. Their standalone defaults follow litter A. The [workflow](../README.md) supplies run-specific settings from YAML, including RNA strandedness, mapping-quality thresholds and the ATAC chromosome filter.

@@ -1,16 +1,16 @@
 # Per-cycle base quality and read-level Q30 for the Run 2 FASTQs, parsed from FastQC 0.12.1 zips.
 # Usage (from the project root), TAG raw for Figure A4 and Table A12 raw columns, assigned for the Table A12 assigned columns:
-#   Rscript appendix/scripts/figures/06_fastqc_read_quality_A4.R appendix/data/fastqc_full_raw raw
-#   Rscript appendix/scripts/figures/06_fastqc_read_quality_A4.R appendix/data/fastqc_full_demux assigned
+#   Rscript library_qc/scripts/figures/06_fastqc_read_quality_A4.R library_qc/data/fastqc_full_raw raw
+#   Rscript library_qc/scripts/figures/06_fastqc_read_quality_A4.R library_qc/data/fastqc_full_demux assigned
 # fastqc_dir holds *_fastqc.zip named <LIB>_..._<R1|R2|I1|I2>_fastqc.zip.
 # Outputs tables/Table_A12_read_quality_<tag>.tsv; for raw, also figures/Figure_A4 and panels/A4A, A4B.
 
 suppressPackageStartupMessages({ library(ggplot2); library(data.table); library(patchwork) })
 args <- commandArgs(TRUE)
 FQ <- args[1]; TAG <- args[2]; SUB <- if (length(args) > 2) args[3] else ""
-OUT <- "appendix"
+OUT <- "library_qc"
 `%s%` <- function(a, b) paste0(a, b)
-source("appendix/scripts/figures/00_figure_theme.R")
+source("library_qc/scripts/figures/00_figure_theme.R")
 
 read_module <- function(lines, name) {
   s <- grep(paste0("^>>", name), lines); e <- grep("^>>END_MODULE", lines); e <- e[e > s][1]
@@ -55,7 +55,7 @@ qplot_lib <- function(lib) {
 }
 p <- qplot_lib("RNA") / qplot_lib("ATAC") + tags_upper()
 if (TAG == "raw") {
-  save_appendix_fig(p, file.path(OUT, "figures", "Figure_A4"), 95)
+  save_qc_figure(p, file.path(OUT, "figures", "Figure_A4"), 95)
   save_panel(qplot_lib("RNA"), "A4A", 183, 47); save_panel(qplot_lib("ATAC"), "A4B", 183, 47)
 }
 print(stats[order(library, read)])

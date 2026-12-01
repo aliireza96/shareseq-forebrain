@@ -1,11 +1,11 @@
-# Shared figure theme for thesis Appendix A (manuscript/LAYOUT_STANDARD.md and
+# Shared theme for library QC figures.
 #   183 mm page width, Arial, 6 to 7 pt text (5 pt minimum), bold 9 pt upper-case panel letters,
 #   no panel titles, black/grey for data, blue and pink for sex only.
-# Source this file from a figure script; save with save_appendix_fig().
+# Source this file from a figure script; save with save_qc_figure().
 
 suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
 
-PKG <- "appendix"   # package root, relative to the project root
+PKG <- "library_qc"   # package root, relative to the project root
 FIG_DIR <- file.path(PKG, "figures"); PANEL_DIR <- file.path(PKG, "panels"); TAB_DIR <- file.path(PKG, "tables")
 PAGE_W_MM <- 183
 PT <- ggplot2::.pt                         # converts pt to ggplot text size (mm)
@@ -25,7 +25,7 @@ COL_DATA <- "grey15"                       # data lines and highlighted points
 COL_BG <- "grey78"                         # background points
 COL_ACCENT <- "#E69F00"                    # single accent (not used for sex or genotype)
 
-theme_appendix <- function() {
+theme_library_qc <- function() {
   theme_classic(base_size = 7, base_family = "Arial") +
     theme(
       text = element_text(colour = "black"),
@@ -44,14 +44,14 @@ theme_appendix <- function() {
       plot.tag.position = "topleft",
       plot.margin = margin(4, 4, 2, 4, "mm"))
 }
-theme_set(theme_appendix())
+theme_set(theme_library_qc())
 update_geom_defaults("text", list(family = "Arial", size = TXT))
 
-# Panel letters A, B, C ... in the thesis style
+# Panel letters A, B, C ... at final print size
 tags_upper <- function() plot_annotation(tag_levels = "A")
 
 # Save at final size: width in mm (default full page), PNG at 600 dpi via ragg, PDF via cairo
-save_appendix_fig <- function(p, path_noext, height_mm, width_mm = PAGE_W_MM) {
+save_qc_figure <- function(p, path_noext, height_mm, width_mm = PAGE_W_MM) {
   ggsave(paste0(path_noext, ".png"), p, width = width_mm, height = height_mm, units = "mm",
          dpi = 600, device = ragg::agg_png, bg = "white")
   ggsave(paste0(path_noext, ".pdf"), p, width = width_mm, height = height_mm, units = "mm",

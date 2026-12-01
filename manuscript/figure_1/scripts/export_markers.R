@@ -3,12 +3,12 @@ suppressPackageStartupMessages(library(SeuratObject))
 suppressPackageStartupMessages(library(Matrix))
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
 fig1 <- dirname(dirname(normalizePath(script)))
-chapter <- dirname(fig1)
+figure_root <- dirname(fig1)
 read_table <- function(path) read.delim(path, stringsAsFactors = FALSE)
 cells <- read_table(file.path(fig1, "data/1C_atlas.tsv"))
 stopifnot(nrow(cells) == 8593L, !anyDuplicated(cells$barcode),
           setequal(cells$litter, c("A_Run2", "B_prevRep1")))
-obj <- readRDS(file.path(dirname(chapter), "study/downstream/results/objects/03_final_annotated.rds"))
+obj <- readRDS(file.path(dirname(figure_root), "study/downstream/results/objects/03_final_annotated.rds"))
 metadata <- obj[[]][cells$barcode, ]
 stopifnot(identical(as.character(metadata$umap_label), cells$umap_label),
           identical(as.character(metadata$litter), cells$litter))
@@ -41,7 +41,7 @@ out <- do.call(rbind, lapply(unique(cells$umap_label), function(label) {
                n = sum(keep), pct_detected = 100 * Matrix::rowMeans(markers[, keep, drop = FALSE] > 0),
                mean_per_10000 = average, log_mean_norm = log1p(average))
 }))
-original <- read_table(file.path(chapter, "figure_set_v1/data/S1B_markers.tsv"))
+original <- read_table(file.path(figure_root, "figure_set_v1/data/S1B_markers.tsv"))
 matched <- merge(original, out, by = c("celltype", "gene"), suffixes = c("_orig", "_new"))
 stopifnot(nrow(matched) == sum(original$gene %in% genes), nrow(out) == 9L * length(genes),
           all(matched$n_orig == matched$n_new),

@@ -3,11 +3,10 @@
 # ============================================================
 # 09_config_reference_bank.R
 #
-# Shared Chapter 1 reference-bank configuration.
+# Shared configuration for the developmental reference bank.
 #
 # This file does not run pseudotime. It defines the reference
-# assets and lineage strategy that future 08/09 scripts should
-# use for Chapter 1.
+# assets and lineage definitions used for trajectory analysis.
 # ============================================================
 
 query_profile <- trimws(tolower(Sys.getenv("E14_QUERY_PROFILE", "res07_inputa")))

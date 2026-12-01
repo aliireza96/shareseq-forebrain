@@ -1,4 +1,4 @@
-"""Draw the study design and data panels at their final thesis dimensions."""
+"""Draw the study design and data panels at their final print dimensions."""
 import argparse
 import csv
 from collections import defaultdict
@@ -15,7 +15,7 @@ mpl.rcParams.update({
     "axes.linewidth": .6, "axes.spines.top": False, "axes.spines.right": False,
     "xtick.major.width": .55, "ytick.major.width": .55, "xtick.major.size": 2,
     "ytick.major.size": 2, "mathtext.fontset": "custom", "mathtext.it": "Arial:italic",
-    "mathtext.rm": "Arial", "svg.hashsalt": "chapter2-main",
+    "mathtext.rm": "Arial", "svg.hashsalt": "forebrain-main",
 })
 
 
@@ -111,7 +111,7 @@ def main():
         fig=plt.figure(figsize=size_inches(key))
         plots[key](fig)
         for ext in ("pdf","svg"):
-            fig.savefig(ROOT / "panels" / f"{key}.{ext}",metadata={"Creator":"Chapter 2 figure scripts"})
+            fig.savefig(ROOT / "panels" / f"{key}.{ext}",metadata={"Creator":"Forebrain figure scripts"})
         plt.close(fig)
 
 

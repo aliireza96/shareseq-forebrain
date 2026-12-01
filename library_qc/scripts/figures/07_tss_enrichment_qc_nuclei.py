@@ -1,4 +1,4 @@
-"""TSS enrichment for the 10,650 Run 2 nuclei passing QC, compared with all barcodes pooled (thesis Appendix A).
+"""TSS enrichment for the 10,650 Run 2 nuclei passing QC, compared with all barcodes pooled.
 
 Uses the pipeline's own scoring (share_seq_run2_pipeline/01_preprocessing_pipeline/workflow/scripts/atac_qc.py:
 Tn5 insertions within 2 kb of gene TSSs, normalised to the mean of the outermost 100 bp on each side,
@@ -7,7 +7,7 @@ so this script uses the local Ensembl mm10 gene GTF for BOTH sets; the pooled sc
 GTF so that the two scores are directly comparable (the pipeline's pooled vM25 score was 2.79).
 
 Run from the project root (about 15 to 30 min):
-  python3 -I appendix/scripts/figures/07_tss_enrichment_qc_nuclei.py
+  python3 -I library_qc/scripts/figures/07_tss_enrichment_qc_nuclei.py
 Output: tables/A5_4_tss_enrichment_qc_nuclei.tsv and tables/A5_4_tss_profile_qc_nuclei.tsv
 """
 import os
@@ -19,7 +19,7 @@ from pathlib import Path
 
 FRAG = Path("preprocessing/results/atac/ATAC/fragments/ATAC.fragments.bed.gz")
 GTF = Path(os.environ.get("SHARESEQ_TSS_GTF", "reference/mm10.genes.gtf"))
-OUT = Path("appendix")
+OUT = Path("library_qc")
 META = OUT / "data/qc_pass_nuclei_02b_metadata.tsv"
 WINDOW, FLANK, CENTER = 2000, 100, 50
 
@@ -70,7 +70,7 @@ def main():
                 hi = bisect.bisect_right(pos, ins + WINDOW)
                 for j in range(lo, hi):
                     for k in sets:
-                        prof[k][ins - pos[j] + WINDOW] += 1   # unique fragments, as counted elsewhere in the appendix
+                        prof[k][ins - pos[j] + WINDOW] += 1   # unique fragments, as in the read-funnel table
     res = {k: score(prof[k]) for k in prof}
     with open(OUT / "tables/A5_4_tss_enrichment_qc_nuclei.tsv", "w") as f:
         f.write("fragment_set\tunique_fragments\ttss_enrichment\tannotation\n")

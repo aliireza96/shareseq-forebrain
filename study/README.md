@@ -6,7 +6,7 @@ Steps 10 and 11 establish which cells and populations enter the study. Steps 12�
 
 Which RNA barcodes have evidence for a cell, and which cells pass QC? [Compute Run 2 emptyDrops FDRs per sample](downstream/scripts/00a_run2_emptydrops.R) → [apply cell calls, correct ambient RNA and identify doublets](downstream/scripts/01_qc_ambient_doublets.R) → [refine and integrate the RNA populations](downstream/scripts/02b_refine_integrate.R). The QC script reads saved emptyDrops calls for the newer library.
 
-[RNA QC and cell yield by sample](../appendix/tables/Table_A14_per_sample_nuclei.tsv).
+[RNA QC and cell yield by sample](../library_qc/tables/Table_A14_per_sample_nuclei.tsv).
 
 ### 11 · Identify populations and compare their proportions (Fig. 1, S1)
 

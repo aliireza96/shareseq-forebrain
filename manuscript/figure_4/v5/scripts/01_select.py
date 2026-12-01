@@ -1,4 +1,4 @@
-"""Prepare Chapter 2 ATAC figure data and check the upstream estimates."""
+"""Prepare forebrain ATAC figure data and check the upstream estimates."""
 from collections import Counter
 import gzip
 from pathlib import Path

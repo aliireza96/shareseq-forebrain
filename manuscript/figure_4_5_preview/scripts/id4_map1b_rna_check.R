@@ -7,8 +7,8 @@ suppressPackageStartupMessages({
 })
 script <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)))
 figure <- dirname(dirname(script))
-chapter <- dirname(figure)
-project <- dirname(chapter)
+figure_root <- dirname(figure)
+project <- dirname(figure_root)
 atlas <- file.path(project, "study/figure_inputs/figure_3/all_cell_types")
 objects <- file.path(project, "study/downstream/results/objects")
 genes <- c("Id4", "Map1b")
@@ -25,7 +25,7 @@ profiles <- rbindlist(lapply(names(files), function(lit) {
   expr
 }))
 cells <- merge(cells, profiles, by = "barcode")
-projection <- fread(file.path(chapter, "figure_2/data/AB_projection.tsv.gz"))
+projection <- fread(file.path(figure_root, "figure_2/data/AB_projection.tsv.gz"))
 stopifnot(!anyDuplicated(projection$cell))
 cells[projection, on = .(barcode = cell, umap_label = telen_label, litter, sex, zygosity), pt := i.pt_raw]
 stopifnot(cells[is.finite(pt), .N] == nrow(projection), nrow(cells) == 8593)

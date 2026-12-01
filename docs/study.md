@@ -31,7 +31,7 @@ The first command produces 1B–D. To assemble the complete Figure 1, supply the
 The commands above start with plotted values. To refit models, stage the original study assets first. The packaged analysis scripts preserve the original input filenames and individual analysis steps. Install the R packages imported at the top of the relevant scripts, including Seurat, Harmony, DropletUtils, SoupX, scDblFinder, edgeR, fgsea, slingshot, Signac and chromVAR.
 
 - `study/downstream/scripts/00_setup.R` lists the matrices, fragment files, cached EmptyDrops calls and curated annotations. The newer library uses `preprocessing/results/`. The earlier library uses its historical unstranded GENCODE M10 gene counts. Never substitute newer-run preprocessing settings when reproducing that library.
-- Historical atlas preparation used an additional run. The chapter's A/B cohort is selected downstream. Retain the original atlas and score provenance when re-estimating published values.
+- Historical atlas preparation used an additional run. The A/B study cohort is selected downstream. Retain the original atlas and score provenance when re-estimating published values.
 - The Figure 2 projection reads three rooted objects under `reference_atlases/E18p5_clean/results/projection_09_rooted_v2/refs/objects/`. The cortical reference is based on Di Bella et al. (GSE153162) and the ganglionic eminence reference on Mayer et al. (GSE103983).
 - For Figure 4, the CTCF and contact data are from GSE200114. ENCODE comparisons use ENCSR000CEH (ENCFF756OJJ) and ENCSR810HQR (ENCFF776MOH). Study-specific allele contrasts, intermediate R objects and cell-level fragments must come from the study archive. Peak overlap and promoter GO scripts are in the same directory as the track renderer.
 

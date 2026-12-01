@@ -23,7 +23,7 @@ mpl.rcParams.update(
         "font.family": "Arial",
         "mathtext.fontset": "custom",
         "mathtext.rm": "Arial",
-        "svg.hashsalt": "chapter2-supplement",
+        "svg.hashsalt": "forebrain-supplement",
         "font.size": 6.2,
         "pdf.fonttype": 42,
         "svg.fonttype": "none",

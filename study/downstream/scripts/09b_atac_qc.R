@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 
-# 09b -- Comprehensive ATAC-seq QC (thesis grade) on the all-RNA-passing Run2
+# 09b -- Comprehensive ATAC-seq QC on the all-RNA-passing Run2
 # multiomic object from 09. Produces: per-cell / per-sample / per-cell-type QC
 # tables, TSS enrichment meta-profile, fragment-size (nucleosome banding) plot,
 # FRiP, the standard TSS-vs-depth scatter, peak genomic annotation and width,
@@ -182,7 +182,7 @@ capture_session("09b_atac_qc")
 append_results_log(
   "09b Comprehensive ATAC QC",
   "complete",
-  paste0("Generated thesis-grade ATAC QC for all ", ncol(obj), " Run2 RNA-passing cells over ", length(peaks_gr),
+  paste0("Generated ATAC QC for all ", ncol(obj), " Run2 RNA-passing cells over ", length(peaks_gr),
          " peaks: per-cell/sample/cell-type tables, TSS meta-profile, fragment-size (nucleosome) banding, FRiP, ",
          "TSS-vs-depth landscape, peak genomic annotation (", peak_anno_summary$pct[peak_anno_summary$class == "Promoter (<=2kb of TSS)"][1],
          "% promoter), peaks-per-cell, QC-coloured ATAC UMAPs, and cross-modal RNA-ATAC depth."),
