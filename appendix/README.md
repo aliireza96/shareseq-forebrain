@@ -17,7 +17,14 @@ The assay schematic and timeline describe the study workflow. The fragment trace
 
 ### Which nuclei passed QC?
 
-[Stage 01](../study/downstream/scripts/01_qc_ambient_doublets.R) reads the saved Run 2 emptyDrops calls, applies the FDR ≤ 0.10 and RNA quality filters, corrects ambient RNA and identifies doublets. [Stage 02b](../study/downstream/scripts/02b_refine_integrate.R) applies the final Run 2 depth cutoff of ≥1,000 raw RNA UMIs. The [QC metadata](data/qc_pass_nuclei_02b_metadata.tsv) contain 10,650 retained Run 2 barcodes.
+[Stage 00a](../study/downstream/scripts/00a_run2_emptydrops.R) assigns unfiltered matrix columns to embryos by Round 1 well and runs emptyDrops separately for each sample. Each embryo supplies its own low-count barcodes for estimating ambient RNA. The study used a lower bound of 100 UMIs, 20,000 iterations and serial processing, with seed 1 set once before the four samples. To rebuild the named FDR vector from the repository root:
+
+```bash
+Rscript study/downstream/scripts/00a_run2_emptydrops.R preprocessing/results/rna/RNA/matrix \
+    preprocessing/config/round1_samples.tsv study/downstream/reference_inputs/emptyDrops_fdr.rds
+```
+
+At FDR ≤ 0.10 the archived vector contains 19,433 calls: 1,457 male control, 6,807 male Het, 7,066 female control and 4,103 female Het, in processing order. [Stage 01](../study/downstream/scripts/01_qc_ambient_doublets.R) reads that vector and applies the FDR ≤ 0.10 and RNA quality filters, corrects ambient RNA and identifies doublets. [Stage 02b](../study/downstream/scripts/02b_refine_integrate.R) applies the final Run 2 depth cutoff of ≥1,000 raw RNA UMIs. The [QC metadata](data/qc_pass_nuclei_02b_metadata.tsv) contain 10,650 retained Run 2 barcodes.
 
 ### TSS enrichment in pooled barcodes and QC nuclei (Appendix A.5.4)
 
